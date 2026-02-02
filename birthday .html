@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎁 Surprise for Akshidha</title>
+
+<style>
+body {
+  margin: 0;
+  background: #fff0f6; /* soft pink */
+  font-family: "Comic Sans MS", cursive;
+  overflow: hidden;
+  text-align: center;
+}
+
+button {
+  padding: 18px 42px;
+  font-size: 22px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ff4d6d;
+}
+
+#startBtn {
+  margin-top: 220px;
+  background: #ff4d6d;
+  color: white;
+}
+
+#musicBtn {
+  display: none;
+  margin-top: 20px;
+  background: #ff85a1;
+  color: white;
+}
+
+#replayBtn {
+  display: none;
+  margin-top: 20px;
+  background: #ff4d6d;
+  color: white;
+}
+
+#name {
+  font-size: 42px;
+  color: #ff4d6d;
+  margin-top: 40px;
+  display: none;
+  text-shadow: 0 0 15px #ffb3c6;
+}
+
+#age {
+  font-size: 90px;
+  font-weight: bold;
+  color: #ff85a1;
+  margin-top: 15px;
+  display: none;
+  animation: glow 1.4s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 12px #ffb3c6; transform: scale(1); }
+  to   { text-shadow: 0 0 35px #ff4d6d; transform: scale(1.2); }
+}
+
+#message {
+  width: 90%;
+  margin: 40px auto;
+  font-size: 24px;
+  color: #c9184a; /* darker pink */
+  line-height: 1.8;
+  display: none;
+  white-space: pre-line;
+}
+
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  animation: floatUp 5s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
+
+/* confetti */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(800px) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Start surprise -->
+<button id="startBtn">🎉 Tap to Start Surprise</button>
+
+<!-- Music button -->
+<button id="musicBtn">▶️ Play Music</button>
+
+<!-- Birthday elements -->
+<div id="name">Akshidha 🤍</div>
+<div id="age">18 ✨</div>
+<div id="message"></div>
+
+<!-- Replay button -->
+<button id="replayBtn">🔁 Replay Surprise</button>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text = `Happiest birthday thangooww...... 🎂❤️
+
+You have been a big support and my care taker.
+Love you sooo much.. ❤️
+
+Na unna hurt panirupa soo sorry... 😌
+
+18th birthday...
+So special.... ✨
+
+Eppovume ne happy ah irrikanum.
+Edha nenachu uh feel pannatha,
+na unkuda irruka and eppovum irrupa 🤍
+
+Ne na ennaku avolo pudiikum.
+Na yaaru mela yea epdi oru love
+vetchadhu illa ❤️
+
+You are my whole world mahhh... 🥺🤍
+`;
+
+let i = 0;
+let typingTimer = null;
+
+// typing function
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    typingTimer = setTimeout(typeText, 40);
+  } else {
+    document.getElementById("replayBtn").style.display = "inline-block";
+  }
+}
+
+// floating hearts
+let heartTimer = setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.bottom = "0px";
+  heart.style.fontSize = (20 + Math.random() * 18) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 250);
+
+// confetti burst
+function confettiBurst() {
+  for (let j = 0; j < 60; j++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.top = "-20px";
+    c.style.background =
+      ["#ff4d6d", "#ffd6e0", "#ff85a1", "#ffffff"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+
+// start functions
+document.getElementById("startBtn").onclick = startSurprise;
+document.getElementById("replayBtn").onclick = replaySurprise;
+
+function startSurprise() {
+  document.getElementById("startBtn").style.display = "none";
+  document.getElementById("replayBtn").style.display = "none";
+  document.getElementById("name").style.display = "block";
+  document.getElementById("age").style.display = "block";
+  document.getElementById("message").style.display = "block";
+  document.getElementById("musicBtn").style.display = "inline-block";
+  document.getElementById("bgMusic").pause();
+  document.getElementById("bgMusic").currentTime = 0;
+  i = 0;
+  document.getElementById("message").innerHTML = "";
+  confettiBurst();
+  typeText();
+}
+
+// music play button
+document.getElementById("musicBtn").onclick = () => {
+  document.getElementById("bgMusic").play();
+  document.getElementById("musicBtn").style.display = "none";
+};
+
+// replay function
+function replaySurprise() {
+  clearTimeout(typingTimer);
+  startSurprise();
+}
+</script>
+
+</body>
+</html>
